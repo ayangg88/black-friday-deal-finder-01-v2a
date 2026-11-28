@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriceLedger — Black Friday deal ledger</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="brand">
+      <span class="brand-mark">PL</span>
+      <span class="brand-name">PRICE<span class="brand-accent">LEDGER</span></span>
+    </div>
+    <p class="mast-tag">Black Friday 2026 · every price checked 28 Nov 2026 · sorted by true discount</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <section class="filters" aria-label="Find a deal">
+    <input id="q" type="search" placeholder="Search a product, brand or store…" aria-label="Search deals" autocomplete="off">
+    <div class="chip-row" id="cat-chips" role="group" aria-label="Category"></div>
+    <div class="filter-row">
+      <label>Store
+        <select id="store">
+          <option value="">All stores</option>
+          <option>Amazon</option>
+          <option>Best Buy</option>
+          <option>Target</option>
+          <option>Walmart</option>
+        </select>
+      </label>
+      <label>Min. discount
+        <select id="minpct">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="40">40% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="score">Best deal first (score)</option>
+          <option value="pct">Biggest % off</option>
+          <option value="saving">Biggest $ saving</option>
+          <option value="price">Lowest sale price</option>
+        </select>
+      </label>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <section class="ledger-wrap" id="ledger-section">
+    <div class="ledger-head">
+      <h1>The ledger — 47 checked deals</h1>
+      <p>Was → now → % off, in every row. Click a row for the source and the evidence behind the verdict.</p>
+    </div>
+    <div class="table-scroll">
+      <table class="ledger" id="ledger">
+        <thead>
+          <tr>
+            <th class="c-score">Score</th>
+            <th class="c-product">Product</th>
+            <th class="c-store">Store</th>
+            <th class="c-price">Sale</th>
+            <th class="c-was">Was</th>
+            <th class="c-pct">Off</th>
+            <th class="c-verdict">Verdict</th>
+            <th class="c-checked">Checked</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden>No deals match those filters — loosen the discount or clear the search.</p>
+  </section>
+
+  <section class="compare" id="compare-section">
+    <h2>Same product, compared</h2>
+    <p class="compare-sub">The same item at two or three stores, side by side. The cheapest price is marked.</p>
+    <div class="compare-grid" id="compare-grid"></div>
+  </section>
+
+  <section class="how">
+    <h2>How to read this ledger</h2>
+    <ul>
+      <li><b>Score</b> blends the verified discount, a bonus for a genuine new low, and the dollar saving.</li>
+      <li><b>NEW LOW</b> means the lowest price the deal trackers have recorded for that product. <b>STRONG</b> is a deep cut on a real price. <b>ROUTINE</b> is a real discount, just a small one.</li>
+      <li>Every <b>% off</b> is the exact arithmetic of was → now. Every price was checked on 28 Nov 2026 against the store or a reputable roundup; prices move, so confirm at the store before buying.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>PriceLedger — a Black Friday deal ledger built for the make.fun bounty “Build the best real Black Friday deal finder”. 47 deals checked 28 Nov 2026 (07:30 UTC) against live retailer pages and the roundups of Tom’s Guide, The Shortcut, 9to5Mac, MacRumors, CNN Underscored, Benzinga, FINCHANNEL, Product Bible and the Miami Herald. Store links go to the product at that store. Prices can change; verify at the store before buying.</p>
+</footer>
+</body>
+</html>
